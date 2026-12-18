@@ -27,7 +27,11 @@ func main() {
 		auth.NewService(database, cfg.JWTSecret),
 		auth.NewGoogleVerifier(cfg.GoogleClientID),
 	)
-	if err := h.Router().Run(":" + cfg.Port); err != nil {
+	r := h.Router()
+	if cfg.DashboardDir != "" {
+		handlers.ServeDashboard(r, cfg.DashboardDir)
+	}
+	if err := r.Run(":" + cfg.Port); err != nil {
 		log.Fatal(err)
 	}
 }

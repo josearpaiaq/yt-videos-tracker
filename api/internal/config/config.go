@@ -13,6 +13,8 @@ type Config struct {
 	GoogleClientID string
 	JWTSecret      string
 	Port           string
+	// DashboardDir, when set, makes the server also serve the built dashboard.
+	DashboardDir string
 }
 
 // Load reads configuration from the environment, loading a .env file first if present.
@@ -25,6 +27,7 @@ func Load() (Config, error) {
 		GoogleClientID: os.Getenv("GOOGLE_CLIENT_ID"),
 		JWTSecret:      os.Getenv("JWT_SECRET"),
 		Port:           os.Getenv("PORT"),
+		DashboardDir:   os.Getenv("DASHBOARD_DIR"),
 	}
 	if cfg.DatabaseURL == "" {
 		return cfg, fmt.Errorf("DATABASE_URL is required")
