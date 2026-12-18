@@ -48,7 +48,8 @@ dev-bg: dashboard/node_modules
 	cd ./dashboard && nohup pnpm dev > /tmp/yt-dashboard.log 2>&1 &
 	@echo "Started. Logs: tail -f /tmp/yt-api.log /tmp/yt-dashboard.log"
 status:
-	@lsof -nP -iTCP:$(API_PORT) -iTCP:$(DASHBOARD_PORT) -sTCP:LISTEN || echo "Nothing running"
+	@out=$$(lsof -nP -iTCP:$(API_PORT) -iTCP:$(DASHBOARD_PORT) -sTCP:LISTEN); \
+	if [ -n "$$out" ]; then echo "$$out"; else echo "Nothing running"; fi
 	@launchctl list | grep -F $(AGENT_LABEL) || echo "Autostart agent not installed"
 stop:
 	@pids=$$(lsof -nP -iTCP:$(API_PORT) -iTCP:$(DASHBOARD_PORT) -sTCP:LISTEN -t | xargs); \
