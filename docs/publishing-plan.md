@@ -13,8 +13,8 @@ The auth uses `HttpOnly` cookies with `SameSite=Lax` and the API has no CORS. Th
 
 To do:
 
-- [ ] Go server serves `dashboard/dist`, falling back to `index.html` for SPA routes.
-- [ ] Multi-stage `Dockerfile`: build the dashboard with Node, build the Go binary, run both on a small image.
+- [x] Go server serves `dashboard/dist`, falling back to `index.html` for SPA routes. Enabled by setting `DASHBOARD_DIR` (already used locally by `make prod` / `make autostart`, see [autostart-plan.md](autostart-plan.md)).
+- [ ] Multi-stage `Dockerfile`: build the dashboard with Node, build the Go binary, run both on a small image. Set `DASHBOARD_DIR` to where the image copies `dist`, and `GIN_MODE=release`.
 
 ## 2. Deploy
 
@@ -67,7 +67,7 @@ A Firefox build is available later with `pnpm zip:firefox`.
 
 ## Order
 
-1. Serve the dashboard from Go and add the Dockerfile.
+1. Add the Dockerfile (the Go server already serves the dashboard).
 2. Deploy, set the secrets, and configure Google OAuth for the production origin.
 3. Add the `/privacy` page.
 4. Build the extension against production and publish it as Unlisted.

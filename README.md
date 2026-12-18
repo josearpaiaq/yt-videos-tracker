@@ -46,7 +46,12 @@ make dev         # start the API and dashboard together
 make api         # start the API on :8080
 make dashboard   # install deps and start the dashboard on :5173
 make extension   # build and zip the extension into extension/.output/
+make dev-bg      # start the dev servers in the background
+make prod        # build and run the compiled server (API and dashboard on the API port)
+make autostart   # keep the compiled server running at login and after crashes (macOS)
 ```
+
+See [docs/autostart-plan.md](docs/autostart-plan.md) for the setup that `prod` and `autostart` need.
 
 ## Auth
 
